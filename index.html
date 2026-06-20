@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I LOVE YOU BABY</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #0d0d13;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        
+        /* Kalp ve Yazı Yağmuru Kapsayıcısı */
+        .rain-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        /* Düşen Elementler */
+        .drop {
+            position: absolute;
+            top: -120px;
+            user-select: none;
+            white-space: nowrap;
+            animation: fall linear forwards;
+        }
+        .drop-text {
+            font-family: 'Arial Black', Impact, sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            text-align: center;
+            line-height: 1.1;
+        }
+        .neon-red {
+            color: #ff3333;
+            text-shadow: 0 0 8px #ff3333, 0 0 20px #ff0000;
+        }
+        .neon-pink {
+            color: #ff66cc;
+            text-shadow: 0 0 8px #ff66cc, 0 0 20px #ff007f;
+        }
+        @keyframes fall { to { transform: translateY(115vh); } }
+
+        /* En Son Ekrana Gelecek Aşk Mektubu Kartı (Fotoğrafsız) */
+        .love-letter {
+            position: absolute;
+            z-index: 20;
+            width: 90vw;
+            max-width: 450px;
+            text-align: center;
+            padding: 25px;
+            background: rgba(20, 20, 30, 0.95);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 102, 204, 0.3);
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.2);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+            pointer-events: none;
+        }
+
+        /* Duygusal Metin */
+        .letter-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.6;
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(255, 102, 204, 0.5);
+        }
+
+        /* Metin kartı açıldığında devreye girecek klas */
+        .love-letter.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="rain-container" id="rainContainer"></div>
+
+    <div class="love-letter" id="loveLetter">
+        <div class="letter-text">
+            16 ocak 2026'dan beri hayatımın en güzel günlerini dünyanın en tatlı ve güzel sevgilisiyle geçirttiğin ve her koşulda yanımda kaldığın için teşekkür ederim yavrum seni seviyorum 😍🫶🏿
+        </div>
+    </div>
+
+    <script>
+        const rainContainer = document.getElementById('rainContainer');
+        const loveLetter = document.getElementById('loveLetter');
+        const heartSymbols = ['❤️', '💖', '💕', '✨', '💘'];
+        
+        let shouldSpawn = true;
+
+        function createDrop() {
+            if (!shouldSpawn) return;
+
+            const drop = document.createElement('div');
+            drop.classList.add('drop');
+            
+            const isRed = Math.random() > 0.5;
+            const themeClass = isRed ? 'neon-red' : 'neon-pink';
+            
+            if (Math.random() > 0.6) {
+                drop.classList.add('drop-text', themeClass);
+                drop.innerHTML = "I LOVE YOU<br>BABY";
+                drop.style.fontSize = (Math.random() * 0.5 + 1.3) + 'rem';
+            } else {
+                drop.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                drop.style.fontSize = (Math.random() * 1.3 + 1.0) + 'rem';
+                drop.style.color = isRed ? '#ff3333' : '#ff66cc';
+                drop.style.textShadow = isRed ? '0 0 8px #ff3333' : '0 0 8px #ff66cc';
+            }
+            
+            drop.style.left = Math.random() * 95 + 'vw';
+            const duration = (Math.random() * 1.5 + 1.8) + 's';
+            drop.style.animationDuration = duration;
+            drop.style.opacity = Math.random() * 0.5 + 0.5;
+            
+            rainContainer.appendChild(drop);
+            setTimeout(() => { drop.remove(); }, 4000);
+        }
+        
+        // Yoğun yağmuru başlatır
+        const rainInterval = setInterval(createDrop, 20);
+
+        // 8 Saniye boyunca akar, sonra durur ve ekrandakiler akıp gidince metin gelir
+        setTimeout(() => {
+            shouldSpawn = false; 
+            clearInterval(rainInterval);
+            
+            // Ekrandaki mevcut yazıların akıp temizlenmesini bekle (2.5 saniye)
+            setTimeout(() => {
+                // Sadece metin kutusunu pürüzsüzce ekrana getir
+                loveLetter.classList.add('show');
+            }, 2500);
+
+        }, 8000);
+    </script>
+</body>
+</html>
